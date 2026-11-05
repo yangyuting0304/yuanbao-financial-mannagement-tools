@@ -1088,7 +1088,12 @@ const DEFAULT_CONFIG = {
     { code: "s_r_hk01810", name: "小米集团-W" },
     { code: "s_r_hk81810", name: "小米-WR" },
     { code: "s_r_hk03296", name: "华勤技术-HK" },
-    { code: "s_r_hk00763", name: "中兴通讯-HK" }
+    { code: "s_r_hk00763", name: "中兴通讯-HK" },
+    /* === 用户 2026-11-05 新增（截图，代码经腾讯 qt.gtimg.cn 二次核验） === */
+    { code: "s_sh600276", name: "恒瑞医药" },
+    { code: "s_sz300979", name: "华利集团" },
+    { code: "s_sz002444", name: "巨星科技" },
+    { code: "s_sz300866", name: "安克创新" }
   ]
 };
 
@@ -1151,7 +1156,12 @@ function saveAlerts() { try { localStorage.setItem(ALERTS_KEY, JSON.stringify(al
     { code: "s_sz002475", name: "立讯精密" },
     { code: "s_sh600703", name: "三安光电" },
     { code: "s_sz002600", name: "领益智造" },
-    { code: "s_sh688036", name: "传音控股" }
+    { code: "s_sh688036", name: "传音控股" },
+    /* === 用户 2026-11-05 新增（兜底合并） === */
+    { code: "s_sh600276", name: "恒瑞医药" },
+    { code: "s_sz300979", name: "华利集团" },
+    { code: "s_sz002444", name: "巨星科技" },
+    { code: "s_sz300866", name: "安克创新" }
   ];
   CFG.watch = CFG.watch || [];
   let added = 0;
