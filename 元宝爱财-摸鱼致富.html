@@ -1093,7 +1093,10 @@ const DEFAULT_CONFIG = {
     { code: "s_sh600276", name: "恒瑞医药" },
     { code: "s_sz300979", name: "华利集团" },
     { code: "s_sz002444", name: "巨星科技" },
-    { code: "s_sz300866", name: "安克创新" }
+    { code: "s_sz300866", name: "安克创新" },
+    /* === 用户 2026-11-06 新增（代码经腾讯 qt.gtimg.cn 二次核验） === */
+    { code: "s_sh688808", name: "联讯仪器" },
+    { code: "s_sz000021", name: "深科技" }
   ]
 };
 
@@ -1161,7 +1164,10 @@ function saveAlerts() { try { localStorage.setItem(ALERTS_KEY, JSON.stringify(al
     { code: "s_sh600276", name: "恒瑞医药" },
     { code: "s_sz300979", name: "华利集团" },
     { code: "s_sz002444", name: "巨星科技" },
-    { code: "s_sz300866", name: "安克创新" }
+    { code: "s_sz300866", name: "安克创新" },
+    /* === 用户 2026-11-06 新增（兜底合并） === */
+    { code: "s_sh688808", name: "联讯仪器" },
+    { code: "s_sz000021", name: "深科技" }
   ];
   CFG.watch = CFG.watch || [];
   let added = 0;
