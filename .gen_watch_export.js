@@ -59,7 +59,31 @@ rows.forEach((r, i) => {
   ].map(esc).join(","));
 });
 const csvPath = path.join(ROOT, "元宝爱财-自选股清单.csv");
-fs.writeFileSync(csvPath, "\uFEFF" + csv.join("\r\n") + "\r\n", "utf8");
+/* 单文件被占用（Excel / 预览面板正打开）时不要整体崩掉。
+   Windows 上常见「可改名但不可覆盖写」的共享锁，用改名让路再写来绕过。 */
+function safeWrite(p, data) {
+  try { fs.writeFileSync(p, data, "utf8"); return true; }
+  catch (e) {
+    if (e.code !== "EPERM" && e.code !== "EBUSY" && e.code !== "EACCES") {
+      console.log("  [跳过] " + path.basename(p) + " 写入失败：" + e.message); return false;
+    }
+  }
+  const bak = p + ".bak";
+  try {
+    try { fs.unlinkSync(bak); } catch (_) {}
+    let moved = false;
+    try { fs.renameSync(p, bak); moved = true; } catch (_) {}
+    fs.writeFileSync(p, data, "utf8");
+    if (moved) { try { fs.unlinkSync(bak); } catch (_) {} }
+    console.log("  [已绕过占用] " + path.basename(p));
+    return true;
+  } catch (e2) {
+    try { if (fs.existsSync(bak) && !fs.existsSync(p)) fs.renameSync(bak, p); } catch (_) {}
+    console.log("  [跳过] " + path.basename(p) + " 写入失败：" + e2.code + "（关掉占用它的程序后重跑）");
+    return false;
+  }
+}
+safeWrite(csvPath, "\uFEFF" + csv.join("\r\n") + "\r\n");
 
 /* ---------- Markdown（方便贴文档 / 直接阅读） ---------- */
 const counts = {};
@@ -69,7 +93,7 @@ const md = [];
 md.push("# 元宝爱财 · 内置自选股清单");
 md.push("");
 md.push("> 数据来源：`元宝爱财-摸鱼致富.html` 的 `DEFAULT_CONFIG.watch`（从代码原生提取，非人工抄录）");
-md.push(`> 导出日期：2026-11-06 ｜ 共 **${rows.length}** 只 ｜ ${countLine}`);
+md.push(`> 导出日期：${new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)} ｜ 共 **${rows.length}** 只 ｜ ${countLine}`);
 md.push("");
 md.push("## 完整清单");
 md.push("");
@@ -95,7 +119,7 @@ md.push("- 这是**内置默认清单**。你在手机上自己增删/拖拽过�
 md.push("- 清单变动后重跑 `node .gen_watch_export.js` 即可重新生成，不要在别处维护副本。");
 md.push("");
 const mdPath = path.join(ROOT, "元宝爱财-自选股清单.md");
-fs.writeFileSync(mdPath, md.join("\n"), "utf8");
+safeWrite(mdPath, md.join("\n"));
 
 /* ---------- 自检 ---------- */
 const dup = rows.length - new Set(rows.map((r) => r.code)).size;
