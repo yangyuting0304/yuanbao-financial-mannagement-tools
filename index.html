@@ -1099,7 +1099,9 @@ const DEFAULT_CONFIG = {
     { code: "s_sz000021", name: "深科技" },
     /* === 用户 2026-12-03 新增 === */
     { code: "s_sz000034", name: "神州数码" },
-    { code: "s_sh688802", name: "沐曦股份" }
+    { code: "s_sh688802", name: "沐曦股份" },
+    /* === 用户 2026-12-04 新增 === */
+    { code: "s_sh688041", name: "海光信息" }
   ]
 };
 
@@ -1173,7 +1175,11 @@ function saveAlerts() { try { localStorage.setItem(ALERTS_KEY, JSON.stringify(al
     { code: "s_sz000021", name: "深科技" },
     /* === 用户 2026-12-03 新增（兜底合并） === */
     { code: "s_sz000034", name: "神州数码" },
-    { code: "s_sh688802", name: "沐曦股份" }
+    { code: "s_sh688802", name: "沐曦股份" },
+    /* === 用户 2026-12-04 新增（兜底合并） === */
+    { code: "s_sh688041", name: "海光信息" },
+    { code: "s_sh688256", name: "寒武纪" },
+    { code: "s_sh603019", name: "中科曙光" }
   ];
   CFG.watch = CFG.watch || [];
   let added = 0;
